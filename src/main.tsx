@@ -4,8 +4,12 @@ import App from './App'
 import AuthProvider from './core/context/AuthProvider'
 import { BrowserRouter } from 'react-router-dom'
 
+const rootElement = document.getElementById('root')
 
-createRoot(document.getElementById('root')).render(
+if (!rootElement) {
+  throw new Error('Root element not found')
+}
+createRoot(rootElement).render(
   //<StrictMode>
   <BrowserRouter>
     <AuthProvider>

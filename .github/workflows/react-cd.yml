@@ -41,7 +41,8 @@ jobs:
 
           Write-Host "React build successful."
 
-      - name: Deploy to IIS
-        shell: powershell
-        run: |
-          .\scripts\deploy-frontend.ps1
+      # stop hosting
+      # - name: Deploy to IIS
+      #   shell: powershell
+      #   run: |
+      #     .\scripts\deploy-frontend.ps1

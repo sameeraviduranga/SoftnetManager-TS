@@ -1,4 +1,3 @@
-
 import './App.css'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import MainLayout from '@/layout/MainLayout'
@@ -22,10 +21,6 @@ import CreateUser from '@/features/auth/pages/CreatUser'
 import UpdateUser from './features/auth/pages/UpdateUser'
 import Admin from '@/features/admin/pages/Admin'
 import ListUsers from './features/admin/pages/ListUsers'
-
-
-
-
 
 
 
