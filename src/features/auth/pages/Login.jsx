@@ -10,10 +10,6 @@ import CustomTextField from '@/core/components/CustomTextField';
 import useAuth from '@/core/hooks/useAuth';
 
 
-
-
-
-
 function LoginPage() {
 
     const { login, loggingIn } = useAuth(null);

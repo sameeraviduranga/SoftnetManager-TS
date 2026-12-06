@@ -2,7 +2,7 @@ import { isEmpty } from '@mui/material';
 import React from 'react'
 import { string } from 'zod';
 
-function getImageUrl(imagePath, imageName, defaultImage) {
+function getImageUrl(imagePath:string | null, imageName:string | null, defaultImage:string):string {
     if (!imagePath) return "";
     const image = imageName || defaultImage;
 

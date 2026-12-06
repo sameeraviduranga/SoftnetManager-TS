@@ -1,12 +1,12 @@
 import { number, z } from 'zod'
 
-const requiredText = (label) => {
+const requiredText = (label:string) => {
     return z.string()
         .trim()
         .min(1, `${label} is required`);
 }
 
-const requiredId = (label) => {
+const requiredId = (label:string) => {
     return z.preprocess(
         (value) =>
             value === "" || value === null || value === undefined
@@ -57,3 +57,11 @@ export const editUserSchema = z.object({
 
 
 });
+
+// ============================================
+// Type Inference
+// ============================================
+
+export type EditUserFormInput = z.input<typeof editUserSchema>;
+
+export type EditUserFormValues = z.output<typeof editUserSchema>;

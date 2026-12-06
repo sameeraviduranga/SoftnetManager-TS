@@ -5,23 +5,23 @@ import { hasAllPermissions, hasAnyPermission, hasAnyRole, hasPermission, hasRole
 function useAuthorization() {
     const { user } = useAuth();
 
-    const can = (permission) => {
+    const can = (permission:string):boolean => {
         return hasPermission(user, permission);
     }
 
-    const canAny = (permissions) => {
+    const canAny = (permissions:string[]):boolean => {
         return hasAnyPermission(user, permissions);
     }
 
-    const canAll = (permissions) => {
+    const canAll = (permissions:string[]):boolean => {
         return hasAllPermissions(user, permissions);
     }
 
-    const isRole = (role) => {
+    const isRole = (role:string):boolean => {
         return hasRole(user, role);
     }
 
-    const isAnyRole = (roles) => {
+    const isAnyRole = (roles:string[]):boolean => {
         return hasAnyRole(user, roles);
     }
 

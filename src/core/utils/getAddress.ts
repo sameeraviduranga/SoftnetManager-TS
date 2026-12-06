@@ -1,6 +1,6 @@
 import React from 'react'
 
-const getaddress = (line1, line2, line3) => {
+const getaddress = (line1:string | null, line2:string | null, line3:string | null) => {
 
     const addressLine1 = [line1, line2, line3]
         .map((line) => {

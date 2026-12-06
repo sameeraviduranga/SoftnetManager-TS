@@ -1,14 +1,20 @@
-import axios from "axios";
 import { tokenService } from "@/core/services/tokenService";
 import authApi from "@/features/auth/api/authApi";
 import api from "@/core/api/axiosInstance";
+import type { LoginCredential, LoginResponseData, RefreshTokenResponseData, RegisterUserData } from "../types/auth.types";
+import type { ApiResponse } from "../types/api.types";
 
 const clientId = "Client1";
+
+//===================
+
+
+
 //===================
 //login
 //===================
-export const login = async (user) => {
-    const response = await authApi.post("/Auth", user);
+export const login = async (user: LoginCredential): Promise<ApiResponse<LoginResponseData>> => {
+    const response = await authApi.post("/Auth", {...user, ClientId: clientId});
 
     const { Token, RefreshToken } = response.data.Data;
     tokenService.setTokens(Token, RefreshToken);
@@ -17,12 +23,12 @@ export const login = async (user) => {
 //===================
 //register
 //===================
-export const registerUser = async (user) => {
+export const registerUser = async (user: RegisterUserData): Promise<ApiResponse<unknown>> => {
     const response = await authApi.post("/User", user);
     return response.data;
 }
 
-export const getCurrentUser = async () => {
+export const getCurrentUser = async (): Promise<ApiResponse<unknown>> => {
     const response = await api.get("/User/me");
     return response.data;
 }
@@ -31,7 +37,7 @@ export const getCurrentUser = async () => {
 //refreshtoken
 //===================
 
-export const refreshToken = async () => {
+export const refreshToken = async ():Promise<ApiResponse<RefreshTokenResponseData>> => {
 
 
     const response = await authApi.post("/Auth/RefreshToken", {
@@ -46,7 +52,7 @@ export const refreshToken = async () => {
 //===================
 //logout
 //===================
-export const logout = () => {
+export const logout = ():void => {
     tokenService.clearTokens();
 }
 

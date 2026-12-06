@@ -19,6 +19,7 @@
         "jsx": "react-jsx",
         "resolveJsonModule": true,
         "isolatedModules": true,
+        "noUncheckedIndexedAccess" :true,
         "paths": {
             "@/*": [
                 "./src/*"

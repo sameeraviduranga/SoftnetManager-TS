@@ -1,19 +1,20 @@
-import React from 'react'
 import * as userService from '@/features/auth/services/userService'
 import { useState } from 'react';
 import buildFormData from '@/features/auth/utils/userFormData';
+import type { UserDto } from '../types/user.types';
+import { isAxiosError } from 'axios';
 
 
 
 const useUsers = () => {
-    const [isCreating, setIsCreating] = useState(false);
-    const [submitError, setSubmitError] = useState(null);
-    const [isSuccess, setIsSuccess] = useState(null);
-    const [responseMessage, setresponseMessage] = useState('');
+    const [isCreating, setIsCreating] = useState<boolean>(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
+    const [isSuccess, setIsSuccess] = useState<boolean | null>(null);
+    const [responseMessage, setresponseMessage] = useState<string | undefined>('');
 
 
 
-    const createUser = async (data) => {
+    const createUser = async (data: UserDto) => {
 
         setIsCreating(false);
         setSubmitError(null);
@@ -24,8 +25,8 @@ const useUsers = () => {
 
             setIsCreating(true);
 
-            var formData = buildFormData(data);
-            var response = await userService.createUser(formData);
+            const formData = buildFormData(data);
+            const response = await userService.createUser(formData);
             if (!response?.IsSuccess) {
                 setSubmitError(response?.Message ?? "Unable to create user.");
                 return { success: false, error: response }
@@ -37,15 +38,27 @@ const useUsers = () => {
 
 
 
-        } catch (e) {
+        } catch (e: unknown) {
 
-            const errorResponse = e.response?.data;
+            let errorMessage = 'Something went wrong while creating the user.';
+            let errorResponse = undefined;
+            if (isAxiosError(e)) {
+                errorResponse = e.response?.data;
+                errorMessage =
+                    errorResponse?.Message || e.message || errorMessage;
+            } else if (e instanceof Error) {
+                errorMessage = e.message || errorMessage;
+            }
+
+
             console.log(errorResponse);
-            setSubmitError(errorResponse?.Message || e.message || "Something went wrong while creating the user.")
+
+            setSubmitError(errorMessage);
+
             return {
                 success: false,
                 error: errorResponse,
-                message: errorResponse?.Message || e.message || "Something went wrong."
+                message: errorMessage,
             };
 
         } finally {

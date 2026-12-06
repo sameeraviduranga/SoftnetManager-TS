@@ -1,18 +1,21 @@
 import * as React from 'react'
 import useUserManager from '../hooks/useUserManager'
 import CustomTable from '@/core/components/CustomTable';
-import { Box, Collapse, colors, Drawer } from '@mui/material';
-import { amber, blue } from '@mui/material/colors';
+import { Box, Collapse, Typography } from '@mui/material';
+import {  blue } from '@mui/material/colors';
 import UserDetailDrawer from '../components/UserDetailDrawer';
 import UserEditDrawer from '../components/UserEditDrawer';
-import { set } from 'zod';
+
+import CustomDialog from '@/core/components/CustomDialog';
+import { Delete } from '@mui/icons-material';
 
 function ListUsers() {
     const { loading, users, message, loadUsers } = useUserManager();
     const [openViewDrawer, setOpenViewDrawer] = React.useState(false);
     const [openEditDrawer, setOpenEditDrawer] = React.useState(false);
-    const [userDetail, setUserDetail] = React.useState(null);
+    const [userDetail, setUserDetail] = React.useState({});
     const [userId, setUserId] = React.useState(0);
+    const [openDialog, setOpenDialog] = React.useState(false);
 
     React.useEffect(() => {
         loadUsers();
@@ -50,10 +53,32 @@ function ListUsers() {
         setUserId(userId);
     }
 
+    const handleDeleteClick = (user) => {
+        setUserId(user.Id);
+        setUserDetail(user);
+        setOpenDialog(true);
+
+        setOpenEditDrawer(false);
+        setOpenViewDrawer(false);
+    }
+
 
     const handleCloseDrawer = () => {
         setOpenViewDrawer(false);
         setOpenEditDrawer(false);
+
+    }
+
+    const handleCloseDialog = (value) => {
+        switch (value) {
+            case 'Delete':
+
+                break;
+            default:
+
+                break;
+        }
+        setOpenDialog(false);
     }
 
 
@@ -65,6 +90,8 @@ function ListUsers() {
     if (message) {
         return <div>{message}</div>;
     }
+
+
 
 
 
@@ -95,6 +122,7 @@ function ListUsers() {
                     headerColor={blue[500]}
                     onViewClick={handleViewClick}
                     onEditClick={handleEditClick}
+                    onDeleteClick={handleDeleteClick}
                 >
 
                 </CustomTable>
@@ -137,7 +165,18 @@ function ListUsers() {
                     <UserEditDrawer onClose={handleCloseDrawer} userId={userId} />
                 </Box>
             </Collapse>
+            <CustomDialog
+                open={openDialog}
+                onClose={handleCloseDialog}
+                title='Delete Confirmation'
+                actionsButtons={[
+                    { id: 'delete', name: 'Delete', color: 'error', startIcon: <Delete /> },
+                    { id: 'cancel', name: 'Cancel', color: 'warning', },
+                ]}>
+                <Typography variant='body1'>Do you want to delete this user?</Typography>
+                <Typography variant='body2'>{userDetail.UserProfile?.FirstName}</Typography>
 
+            </CustomDialog>
 
         </Box>
     );

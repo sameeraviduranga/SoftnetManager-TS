@@ -1,11 +1,18 @@
-import axios from "axios";
-import { Navigate } from "react-router-dom";
+import axios,{type AxiosError,type InternalAxiosRequestConfig} from "axios";
 import { tokenService } from "../services/tokenService";
 import authApi from "../../features/auth/api/authApi";
 
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL;//"https://localhost:7200/api"
-const clientId = "Client1";
+
+interface RetryableRequest extends InternalAxiosRequestConfig {
+    _retry?: boolean;
+}
+
+interface FailedRequest {
+    resolve: (token: string) => void;
+    reject: (error: unknown) => void;
+}
 
 const api = axios.create({
     baseURL: baseUrl,
@@ -26,7 +33,7 @@ api.interceptors.request.use(
         }
         return config;
     },
-    (error) => {
+    (error:unknown) => {
         return Promise.reject(error);
     }
 );
@@ -35,11 +42,11 @@ api.interceptors.request.use(
 //======================
 //Refresh Queue
 //======================
-const processQueue = (error, token = null) => {
+const processQueue = (error:unknown, token:string|null = null) => {
     failedQueue.forEach((request) => {
-        if (error) {
+        if (error !== null) {
             request.reject(error);
-        } else {
+        } else if(token !== null) {
             request.resolve(token);
         }
     });
@@ -51,21 +58,25 @@ const processQueue = (error, token = null) => {
 //======================
 
 let isRrefreshing = false;
-let failedQueue = [];
+let failedQueue:FailedRequest[] = [];
 
 
 
 
 api.interceptors.response.use(
     (response) => response,
-    async (error) => {
-        const originalRequest = error.config;
+    async (error:AxiosError) => {
+        const originalRequest = error.config as RetryableRequest | undefined;
+
+        if (!originalRequest) {
+            return Promise.reject(error);
+        }
 
         if (error.response?.status === 401 && !originalRequest._retry) {
             originalRequest._retry = true;
 
             if (isRrefreshing) {
-                return Promise((resolve, reject) => {
+                return new Promise<string>((resolve, reject) => {
                     failedQueue.push({ resolve, reject });
                 }).then((token) => {
                     originalRequest.headers.Authorization = `Bearer ${token}`;

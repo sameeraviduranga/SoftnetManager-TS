@@ -1,3 +1,5 @@
+
+import type{ FieldValues, Path,UseFormSetError } from 'react-hook-form';
 //validation errros
 //old method
 // export const extractValidationErrors = (response) => {
@@ -13,14 +15,24 @@
 //     return errors;
 // }
 
-export const mapServerValidationErrors = (response, setError) => {
+interface ServerValidationError {
+    Property?: string;
+    Error?: string;
+}
+
+interface ServerValidationResponse {
+    Error?: ServerValidationError[] | null;
+}
+
+
+export const mapServerValidationErrors =<TFieldValues extends FieldValues> (response: ServerValidationResponse|null|undefined, setError: UseFormSetError<TFieldValues>) => {
     var validationErrors = response?.Error ?? [];
-    validationErrors.forEach((error) => {
+    validationErrors.forEach((error: ServerValidationError) => {
         if (!error?.Property || !error?.Error) {
             return;
         }
 
-        setError(error.Property, {
+        setError(error.Property as Path<TFieldValues>, {
             type: 'server',
             message: error.Error
         });

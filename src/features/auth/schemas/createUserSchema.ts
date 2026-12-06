@@ -1,12 +1,12 @@
 import { number, z } from 'zod'
 
-const requiredText = (label) => {
+const requiredText = (label:string) => {
     return z.string()
         .trim()
         .min(1, `${label} is required`);
 }
 
-const requiredId = (label) => {
+const requiredId = (label:string) => {
     return z.preprocess(
         (value) =>
             value === "" || value === null || value === undefined
@@ -81,3 +81,13 @@ export const createUserScheme = z.object({
             message: "Password and Confirm Password do not match."
         }
     );
+
+    // ============================================
+// Type Inference
+// ============================================
+
+export type CreateUserFormInput = z.input<typeof createUserScheme>;
+
+export type CreateUserFormValues = z.output<typeof createUserScheme>;
+
+//export type CreateUserFormValues = z.infer<typeof createUserScheme>;

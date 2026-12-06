@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react"
 import * as userService from '@/features/auth/services/userService'
 
+type LookUpData = Awaited<ReturnType<typeof userService.getUserFormLookUpData>>['Data'];
+
 const useUserLookups = () => {
 
-    const [salutations, setSalutations] = useState([]);
-    const [genders, setGenders] = useState([]);
-    const [maritialStatus, setMaritialStatus] = useState([]);
-    const [branches, setBranches] = useState([]);
-    const [designations, setDesignations] = useState([]);
-    const [roles, setRoles] = useState([]);
-    const [isloading, setIsLoading] = useState(false);
-    const [error, setError] = useState(null);
+    const [salutations, setSalutations] = useState<LookUpData["Salutations"]>([]);
+    const [genders, setGenders] = useState<LookUpData['Genders']>([]);
+    const [maritialStatus, setMaritialStatus] = useState<LookUpData['MaritialStatus']>([]);
+    const [branches, setBranches] = useState<LookUpData['Branches']>([]);
+    const [designations, setDesignations] = useState<LookUpData['Designations']>([]);
+    const [roles, setRoles] = useState<LookUpData['Roles']>([]);
+    const [isloading, setIsLoading] = useState<boolean>(false);
+    const [error, setError] = useState<string|null>(null);
+
 
 
     const loadLookUps = async () => {
@@ -25,7 +28,7 @@ const useUserLookups = () => {
             setBranches(data.Data.Branches)
             setDesignations(data.Data.Designations)
             setRoles(data.Data.Roles)
-        } catch (err) {
+        } catch (err:unknown) {
             console.error('Error loading user form lookups:', err);
             setError('Failed to load user form data.');
         } finally {

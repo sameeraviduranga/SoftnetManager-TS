@@ -1,4 +1,7 @@
-const buildFormData = (user) => {
+import type { UserDto } from "../types/user.types";
+
+
+const buildFormData = (user:UserDto):FormData => {
     const formData = new FormData();
     //personal information
     // formData.append('UserProfileDto.SalutationID', user.UserProfileDto.SalutationID ?? 0);
@@ -9,7 +12,7 @@ const buildFormData = (user) => {
     appendIfNotNull(formData, 'UserProfileDto.GenderID', user.UserProfileDto.GenderID);
     appendIfNotNull(formData, 'UserProfileDto.MaritialStatusID', user.UserProfileDto.MaritialStatusID);
 
-    formData.append('UserProfileDto.FirstName', user.UserProfileDto.FirstName ?? '');
+    formData.append('UserProfileDto.FirstName', user.UserProfileDto.FirstName??'');
     formData.append('UserProfileDto.LastName', user.UserProfileDto.LastName ?? '');
     formData.append('UserProfileDto.Nic', user.UserProfileDto.Nic ?? '');
 
@@ -29,12 +32,12 @@ const buildFormData = (user) => {
 
 
     appendIfNotNull(formData, 'UserProfileDto.AddressDto.ZoneID', user.UserProfileDto.AddressDto.ZoneID);
-    formData.append('UserProfileDto.AddressDto.Line1', user.UserProfileDto.AddressDto.Line1);
-    formData.append('UserProfileDto.AddressDto.Line2', user.UserProfileDto.AddressDto.Line2);
-    formData.append('UserProfileDto.AddressDto.Line3', user.UserProfileDto.AddressDto.Line3);
+    formData.append('UserProfileDto.AddressDto.Line1', user.UserProfileDto.AddressDto.Line1??'');
+    formData.append('UserProfileDto.AddressDto.Line2', user.UserProfileDto.AddressDto.Line2??'');
+    formData.append('UserProfileDto.AddressDto.Line3', user.UserProfileDto.AddressDto.Line3??'');
     appendIfNotNull(formData, 'UserProfileDto.AddressDto.LocationStatus', user.UserProfileDto.AddressDto.LocationStatus);
     //formData.append('UserProfileDto.AddressDto.LocationStatus', user.UserProfileDto.AddressDto.LocationStatus ?? 0);
-    formData.append('UserProfileDto.PhoneNumber', user.UserProfileDto.PhoneNumber);
+    formData.append('UserProfileDto.PhoneNumber', user.UserProfileDto.PhoneNumber??'');
 
     //work details
     appendIfNotNull(formData, 'UserProfileDto.BranchID', user.UserProfileDto.BranchID);
@@ -48,7 +51,7 @@ const buildFormData = (user) => {
 
     //roles
     user.Roles.forEach((roleId) => {
-        formData.append('Roles', roleId);
+        formData.append('Roles', String(roleId));
     })
 
     //for testing purpose
@@ -59,7 +62,7 @@ const buildFormData = (user) => {
     return formData;
 }
 
-const appendIfNotNull = (formdata, key, value) => {
+const appendIfNotNull = (formdata:FormData, key:string, value:string | number | null | undefined) => {
 
     if (value == null) {
         return;
@@ -67,7 +70,7 @@ const appendIfNotNull = (formdata, key, value) => {
     // if (value !== null || value !== undefined || value !== '') {
     //     formdata.append(key, value);
     // }
-    formdata.append(key, value);
+    formdata.append(key, String(value));
 }
 
 export default buildFormData;

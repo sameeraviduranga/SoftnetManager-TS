@@ -1,9 +1,4 @@
-import { AccountBalance, AccountBox, AdminPanelSettings, Analytics, AnalyticsTwoTone, Dashboard, DashboardCustomizeOutlined, DocumentScanner, Favorite, LightMode, Logout, Person2, Person3, ProductionQuantityLimitsOutlined, Report, ReportGmailerrorred, ReportGmailerrorredSharp, ReportProblemSharp, ReportSharp, Search, Shop2, Shop2Outlined, Tune, TurnedIn, Wallet } from '@mui/icons-material';
-import { FaProductHunt } from 'react-icons/fa6';
-import { GoListOrdered } from 'react-icons/go';
-import { GrOrderedList, GrUserAdmin } from 'react-icons/gr';
-import { HiDocumentReport } from 'react-icons/hi';
-import { HiDocumentPlus } from 'react-icons/hi2';
+import { AccountBalance, AdminPanelSettings, AnalyticsTwoTone, DashboardCustomizeOutlined, Person2, ProductionQuantityLimitsOutlined, Shop2Outlined} from '@mui/icons-material';
 import { RiOrderPlayLine } from 'react-icons/ri';
 
 
