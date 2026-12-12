@@ -1,9 +1,7 @@
-import React from 'react'
+import React from 'react';
 
 function UpdateUser() {
-    return (
-        <div>UpdateUser</div>
-    )
+  return <div>UpdateUser</div>;
 }
 
-export default UpdateUser
+export default UpdateUser;

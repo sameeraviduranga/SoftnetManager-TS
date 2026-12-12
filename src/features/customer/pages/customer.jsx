@@ -1,9 +1,7 @@
-import React from 'react'
+import React from 'react';
 
 function Customer() {
-    return (
-        <div>Customer</div>
-    )
+  return <div>Customer</div>;
 }
 
-export default Customer
+export default Customer;

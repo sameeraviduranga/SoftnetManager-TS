@@ -1,11 +1,11 @@
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import dayjs from 'dayjs';
-export const fromDayjs = (date:Date | null) => {
-    return date && dayjs.isDayjs(date) && date.isValid() ? date.format("YYYY-MM-DD") : null;
+import dayjs, { Dayjs } from 'dayjs';
+export const fromDayjs = (date: Date | null | Dayjs) => {
+  return date && dayjs.isDayjs(date) && date.isValid() ? date.format('YYYY-MM-DD') : null;
+};
 
-}
-
-export const toDayjs = (date: string | null) => {
-    return date ? dayjs(date) : null;
-
-}
+export const toDayjs = (date: string | Date | Dayjs | null | undefined): Dayjs | null => {
+  if (!date) return null;
+  if (dayjs.isDayjs(date)) return date;
+  const parsed = dayjs(date);
+  return parsed.isValid() ? parsed : null;
+};

@@ -1,84 +1,75 @@
-import * as userService from '@/features/auth/services/userService'
+import * as userService from '@/features/auth/services/userService';
 import { useState } from 'react';
 import buildFormData from '@/features/auth/utils/userFormData';
-import type { UserDto } from '../types/user.types';
 import { isAxiosError } from 'axios';
+import type { ApiResponse, ApiValidationError } from '@/core/types/api.types';
+import type { CreateUserSubmission } from '@/features/auth/schemas/createUserSchema';
+import type { UserResponseDto } from '../types/userApi.types';
 
-
+type CreateUserResult =
+  | { success: true; data: UserResponseDto | null; message?: string }
+  | { success: false; errors: ApiValidationError[] | null; message?: string };
 
 const useUsers = () => {
-    const [isCreating, setIsCreating] = useState<boolean>(false);
-    const [submitError, setSubmitError] = useState<string | null>(null);
-    const [isSuccess, setIsSuccess] = useState<boolean | null>(null);
-    const [responseMessage, setresponseMessage] = useState<string | undefined>('');
+  const [isCreating, setIsCreating] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSuccess, setIsSuccess] = useState<boolean | null>(null);
+  const [responseMessage, setresponseMessage] = useState<string>('');
 
+  const createUser = async (data: CreateUserSubmission): Promise<CreateUserResult> => {
+    //setIsCreating(false);
+    setSubmitError(null);
+    setIsSuccess(false);
+    setresponseMessage('');
 
+    try {
+      setIsCreating(true);
 
-    const createUser = async (data: UserDto) => {
+      const formData = buildFormData(data);
+      const response = await userService.createUser(formData);
+      if (!response?.IsSuccess) {
+        const message = response?.Message ?? 'Unable to create user.';
+        setSubmitError(message);
+        return { success: false, errors: response.Error, message };
+      }
 
-        setIsCreating(false);
-        setSubmitError(null);
-        setIsSuccess(false);
-        setresponseMessage('');
+      const message = response.Message || 'User created successfully.';
+      setIsSuccess(true);
+      setresponseMessage(message);
+      return { success: true, data: response.Data!, message };
+    } catch (e: unknown) {
+      let errorMessage = 'Something went wrong while creating the user.';
+      let errors: ApiValidationError[] = [];
+      if (isAxiosError<ApiResponse<unknown>>(e)) {
+        const errorResponse = e.response?.data;
 
-        try {
+        errorMessage = errorResponse?.Message || e.message || errorMessage;
+        errors = errorResponse?.Error ?? [];
+      } else if (e instanceof Error) {
+        errorMessage = e.message;
+      }
 
-            setIsCreating(true);
+      console.log(errorMessage);
 
-            const formData = buildFormData(data);
-            const response = await userService.createUser(formData);
-            if (!response?.IsSuccess) {
-                setSubmitError(response?.Message ?? "Unable to create user.");
-                return { success: false, error: response }
-            }
+      setSubmitError(errorMessage);
 
-            setIsSuccess(true);
-            setresponseMessage(response?.Message || "User created successfully.");
-            return { success: true, data: response }
-
-
-
-        } catch (e: unknown) {
-
-            let errorMessage = 'Something went wrong while creating the user.';
-            let errorResponse = undefined;
-            if (isAxiosError(e)) {
-                errorResponse = e.response?.data;
-                errorMessage =
-                    errorResponse?.Message || e.message || errorMessage;
-            } else if (e instanceof Error) {
-                errorMessage = e.message || errorMessage;
-            }
-
-
-            console.log(errorResponse);
-
-            setSubmitError(errorMessage);
-
-            return {
-                success: false,
-                error: errorResponse,
-                message: errorMessage,
-            };
-
-        } finally {
-            setIsCreating(false)
-        }
+      return {
+        success: false,
+        errors,
+        message: errorMessage,
+      };
+    } finally {
+      setIsCreating(false);
     }
+  };
 
+  return {
+    isCreating,
+    isSuccess,
+    createUser,
+    submitError,
+    responseMessage,
+  };
+};
 
-
-
-
-    return {
-        isCreating,
-        isSuccess,
-        createUser,
-        submitError,
-        responseMessage
-
-    }
-
-}
-
-export default useUsers
+export default useUsers;

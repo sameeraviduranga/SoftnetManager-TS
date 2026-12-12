@@ -1,4 +1,5 @@
-
-export const normalizedNic = (nic:unknown):string => {
-    return String(nic ?? '').trim().toUpperCase();
-}
+export const normalizedNic = (nic: unknown): string => {
+  return String(nic ?? '')
+    .trim()
+    .toUpperCase();
+};
