@@ -71,12 +71,11 @@ function CreateUser() {
     Roles: [],
   };
 
-  const {
-    control,
-    handleSubmit,
-    setError,
-    formState: { errors, isSubmitting },
-  } = useForm<CreateUserFormInput, unknown, CreateUserFormValues>({
+  const { control, handleSubmit, setError } = useForm<
+    CreateUserFormInput,
+    unknown,
+    CreateUserFormValues
+  >({
     resolver: zodResolver(createUserScheme),
 
     defaultValues,
@@ -162,6 +161,7 @@ function CreateUser() {
   const onSubmit = async (formValues: CreateUserFormValues) => {
     // data එකට Zod schema එකෙන් 100ක් වැදගත් විදිහට validate වෙච්ච values ටික ලැබෙනවා
     const { ConfirmPassword, ...userData } = formValues;
+    void ConfirmPassword; //no use
     const response = await createUser(userData);
 
     if (response.success) {
