@@ -1,5 +1,5 @@
 import { Box, Button, colors, Divider, Grid, Paper, Stack, Typography } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useState, type ChangeEvent, type SyntheticEvent } from 'react';
 import loginbackground from '@/assets/images/login-back.jpg';
 import loginbackground2 from '@/assets/images/login-back2.jpg';
 import CustomTextField from '@/core/components/CustomTextField';
@@ -7,13 +7,15 @@ import { FcGoogle } from 'react-icons/fc';
 import { FaApple, FaFacebook } from 'react-icons/fa6';
 import { Link, useNavigate } from 'react-router-dom';
 import useAuth from '@/core/hooks/useAuth';
+import type { RegisterUserData } from '@/core/types/auth.types';
+import { isAxiosError } from 'axios';
 
 function RegisterPage() {
   const { registering, register } = useAuth();
   const navigate = useNavigate();
 
-  const [errorMessage, seterrorMessage] = useState('');
-  const [newUser, setNewUser] = useState({
+  const [errorMessage, seterrorMessage] = useState<string>('');
+  const [newUser, setNewUser] = useState<RegisterUserData>({
     FirstName: '',
     LastName: '',
     Email: '',
@@ -21,12 +23,13 @@ function RegisterPage() {
     ConfirmPassword: '',
   });
 
-  const handleChange = (field) => (event) => {
-    setNewUser({ ...newUser, [field]: event.target.value });
-    seterrorMessage('');
-  };
+  const handleChange =
+    (field: keyof RegisterUserData) => (event: ChangeEvent<HTMLInputElement>) => {
+      setNewUser({ ...newUser, [field]: event.target.value });
+      seterrorMessage('');
+    };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     seterrorMessage('');
@@ -63,8 +66,8 @@ function RegisterPage() {
         replace: true,
         state: { message: 'Registration successful. Please login.' },
       });
-    } catch (e) {
-      const status = e.response?.status;
+    } catch (e: unknown) {
+      const status = isAxiosError(e) ? e.response?.status : undefined;
       if (status === 400) {
         seterrorMessage('Please check the information you entered.');
         return;

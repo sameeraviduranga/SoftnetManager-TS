@@ -16,7 +16,11 @@ export interface RefreshTokenResponseData {
 }
 
 export interface RegisterUserData {
-  [key: string]: unknown;
+  FirstName: string;
+  LastName: string;
+  Email: string;
+  Password: string;
+  ConfirmPassword: string;
 }
 
 export interface AuthContextType {
