@@ -1,3 +1,4 @@
+import type { UserResponseDto } from '@/features/auth/types/userApi.types';
 import type { JwtPayload } from 'jwt-decode';
 
 export interface LoginCredential {
@@ -25,7 +26,7 @@ export interface RegisterUserData {
 
 export interface AuthContextType {
   user: AuthUser | null;
-  Profile: unknown | null;
+  Profile: UserResponseDto | null;
   //setUser,dont export
   initializing: boolean;
   loggingIn: boolean;

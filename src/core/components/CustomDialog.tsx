@@ -34,6 +34,7 @@ function CustomDialog(props: CustomDialogProps) {
   };
 
   const handleClose = (value: string) => {
+    void value;
     onClose('');
   };
 

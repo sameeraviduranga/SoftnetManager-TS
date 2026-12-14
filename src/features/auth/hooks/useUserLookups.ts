@@ -20,12 +20,12 @@ const useUserLookups = () => {
 
       const data = await userService.getUserFormLookUpData();
 
-      setSalutations(data.Data.Salutations);
-      setGenders(data.Data.Genders);
-      setMaritialStatus(data.Data.MaritialStatus);
-      setBranches(data.Data.Branches);
-      setDesignations(data.Data.Designations);
-      setRoles(data.Data.Roles);
+      setSalutations(data.Data!.Salutations);
+      setGenders(data.Data!.Genders);
+      setMaritialStatus(data.Data!.MaritialStatus);
+      setBranches(data.Data!.Branches);
+      setDesignations(data.Data!.Designations);
+      setRoles(data.Data!.Roles);
     } catch (err: unknown) {
       console.error('Error loading user form lookups:', err);
       setError('Failed to load user form data.');

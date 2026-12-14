@@ -11,6 +11,7 @@ import type {
   LoginCredential,
   RegisterUserData,
 } from '../types/auth.types';
+import type { UserResponseDto } from '@/features/auth/types/userApi.types';
 
 interface AuthProviderProps {
   children: React.ReactNode;
@@ -20,7 +21,7 @@ interface AuthProviderProps {
 
 function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [Profile, setProfile] = useState<unknown | null>(null);
+  const [Profile, setProfile] = useState<UserResponseDto | null>(null);
   const [initializing, setInitializing] = useState<boolean>(true);
   const [registering, setRegistering] = useState<boolean>(false);
   const [loggingIn, setLoggingIn] = useState<boolean>(false);

@@ -12,16 +12,20 @@ import {
   InputAdornment,
   Tooltip,
 } from '@mui/material';
-import React, { useState } from 'react';
-import logo from '@/assets/images/logo.jpg';
-import userImg from '@/assets/images/b1.jpg';
+import React, { useState, type MouseEvent as ReactMouseEvent } from 'react';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Link, useNavigate } from 'react-router-dom';
-import { Dashboard, Home, Logout, Pages, Person, Search, Settings } from '@mui/icons-material';
+import { Link } from 'react-router-dom';
+import { Person, Search, Settings } from '@mui/icons-material';
 import useAuth from '../hooks/useAuth';
 import getImageUrl from '../utils/imageUtils';
 
-const pages = [
+interface Page {
+  name: string;
+  path: string;
+  permission: string;
+}
+
+const pages: Page[] = [
   {
     name: 'Dashboard',
     path: 'dashboard',
@@ -54,13 +58,8 @@ const pages = [
   },
 ];
 
-const profile = [
-  { name: 'Settings', icon: <Home /> },
-  { name: 'LogOut', icon: <Logout /> },
-];
-
 function ResponsiveAppbar() {
-  const { logout, user, Profile } = useAuth();
+  const { user, Profile } = useAuth();
   const visiblePages = pages.filter((page) => user?.permissions?.includes(page.permission));
   //console.log(visiblePages)
 
@@ -70,31 +69,31 @@ function ResponsiveAppbar() {
     'cff2e6ab-3478-4932-8c39-98bd73182eda_b1.jpg',
   );
 
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
 
   //console.log(user);
-  const [anchorNavEl, setAnchorNavEl] = useState(null);
-  const [anchorProfileEl, setAnchorProfileEl] = useState(null);
+  const [anchorNavEl, setAnchorNavEl] = useState<HTMLElement | null>(null);
+  const [anchorProfileEl, setAnchorProfileEl] = useState<HTMLElement | null>(null);
 
-  const handleOpenMenuNav = (event) => {
+  const handleOpenMenuNav = (event: ReactMouseEvent<HTMLElement>) => {
     setAnchorNavEl(event.currentTarget);
   };
-  const handleCloseMenuNav = (event) => {
+  const handleCloseMenuNav = () => {
     setAnchorNavEl(null);
   };
 
-  const handleOpenProfileNav = (event) => {
+  const handleOpenProfileNav = (event: ReactMouseEvent<HTMLElement>) => {
     setAnchorProfileEl(event.currentTarget);
   };
 
-  const handleCloseProfileNav = (event) => {
+  const handleCloseProfileNav = () => {
     setAnchorProfileEl(null);
   };
 
-  const handleLogout = async (event) => {
-    await logout();
-    navigate('/login');
-  };
+  // const handleLogout = async () => {
+  //   await logout();
+  //   navigate('/login');
+  // };
 
   return (
     <AppBar position="sticky" sx={{ zIndex: 1 }}>
@@ -118,7 +117,7 @@ function ResponsiveAppbar() {
             open={Boolean(anchorNavEl)}
             onClose={handleCloseMenuNav}
           >
-            {pages.map((page) => (
+            {visiblePages.map((page) => (
               <MenuItem key={page.name} onClick={handleCloseMenuNav}>
                 {page.name}
               </MenuItem>
@@ -164,7 +163,7 @@ function ResponsiveAppbar() {
           slotProps={{
             input: {
               endAdornment: (
-                <InputAdornment>
+                <InputAdornment position="start">
                   <Search />
                 </InputAdornment>
               ),
@@ -196,11 +195,9 @@ function ResponsiveAppbar() {
             onClose={handleCloseProfileNav}
           >
             <MenuItem>
-              {' '}
               <Person /> Profile
             </MenuItem>
             <MenuItem>
-              {' '}
               <Settings />
               Settings
             </MenuItem>
