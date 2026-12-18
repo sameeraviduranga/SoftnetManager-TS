@@ -9,6 +9,15 @@ import UserEditDrawer from '../components/UserEditDrawer';
 import CustomDialog from '@/core/components/CustomDialog';
 import { Delete } from '@mui/icons-material';
 
+export interface CustomTableColumns<T> {
+  id: string;
+  label: string;
+  width?: number;
+  minWidth?: number;
+  align?: 'left' | 'right' | 'center' | 'inherit' | 'justify';
+  render: (row: T, rowIndex: number) => React.ReactNode;
+}
+
 function ListUsers() {
   const { loading, users, message, loadUsers } = useUserManager();
   const [openViewDrawer, setOpenViewDrawer] = React.useState(false);
